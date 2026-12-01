@@ -6,11 +6,11 @@ Connecte ton talent aux <span class="gold-gradient">producteurs financiers</span
 BabiBeat Connect
 </footer></section><section id="screen-otp" class="screen-view items-center justify-center p-5"><div class="w-full max-w-md glass-panel rounded-3xl p-7 sm:p-8 border border-amber-500/30 shadow-2xl"><div class="flex items-center justify-between mb-6"><button type="button" onclick="showScreen('screen-register')" class="text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
 Retour
-</button><span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-[10px] font-bold text-amber-400 uppercase tracking-wider">OTP</span></div><div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 mx-auto mb-4"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg></div><h2 class="text-2xl font-extrabold text-white text-center mb-1">Code OTP</h2><p id="otpTargetEmail" class="text-xs font-bold text-amber-400 text-center mb-2"></p><p id="emailSendStatus" class="text-[11px] text-center text-zinc-400 mb-6"></p><form id="otpVerifyForm" class="space-y-5"><div class="flex items-center justify-center gap-2"><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /></div><div id="otpError" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3 text-center"></div><button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-sm transition">
+</button><span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-[10px] font-bold text-amber-400 uppercase tracking-wider">OTP</span></div><div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 mx-auto mb-4"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg></div><h2 class="text-2xl font-extrabold text-white text-center mb-1">Code OTP</h2><p id="otpTargetEmail" class="text-xs font-bold text-amber-400 text-center mb-2"></p><p id="emailSendStatus" class="text-[11px] text-center text-zinc-400 mb-6"></p><form id="otpVerifyForm" class="space-y-5"><div class="flex items-center justify-center gap-2"><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /></div><div id="otpError" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3 text-center"></div><button id="otpVerifyBtn" type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-sm transition">
 Valider
-</button></form><div class="mt-5 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500"><button type="button" onclick="resendOtpEmail()" class="text-zinc-300 hover:text-amber-400 font-semibold">Renvoyer le code</button><button type="button" onclick="revealOtpCode()" class="text-amber-400 hover:underline font-semibold">Code de secours</button></div><div id="otpFallbackBox" class="hidden mt-3 text-center text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 rounded-xl py-2"></div></div></section><section id="screen-login" class="screen-view items-center justify-center p-5"><div class="w-full max-w-md glass-panel rounded-3xl p-7 sm:p-8 border border-emerald-500/30 shadow-2xl"><div class="flex items-center justify-between mb-6"><button type="button" onclick="showScreen('screen-register')" class="text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+</button></form><div class="mt-5 pt-4 border-t border-zinc-800/80 flex items-center justify-center text-[11px] text-zinc-500"><button type="button" onclick="resendOtpEmail()" class="text-zinc-300 hover:text-amber-400 font-semibold">Renvoyer le code par e-mail</button></div></div></section><section id="screen-login" class="screen-view items-center justify-center p-5"><div class="w-full max-w-md glass-panel rounded-3xl p-7 sm:p-8 border border-emerald-500/30 shadow-2xl"><div class="flex items-center justify-between mb-6"><button type="button" onclick="showScreen('screen-register')" class="text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
 Inscription
-</button><span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Connexion</span></div><h2 class="text-2xl font-extrabold text-white text-center mb-6">Connexion</h2><form id="captiveLoginForm" class="space-y-4"><div><label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">E-mail</label><input id="loginEmail" type="email" required placeholder="artiste@gmail.com" autocomplete="off" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500" /></div><div><label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">WhatsApp</label><input id="loginPhone" type="tel" required placeholder="+225 07 00 00 00 00" autocomplete="off" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500" /></div><div id="loginError" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3"></div><button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
+</button><span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Connexion</span></div><h2 class="text-2xl font-extrabold text-white text-center mb-6">Connexion</h2><form id="captiveLoginForm" class="space-y-4"><div><label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">E-mail</label><input id="loginEmail" type="email" required placeholder="artiste@gmail.com" autocomplete="off" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500" /></div><div><label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">WhatsApp</label><input id="loginPhone" type="tel" required placeholder="+225 07 00 00 00 00" autocomplete="off" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500" /></div><div id="loginError" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3"></div><button id="loginSubmitBtn" type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
 Connexion
 </button></form><div id="analysisOverlay" class="hidden mt-6 p-4 rounded-2xl bg-zinc-950 border border-amber-500/30 space-y-2.5"><div class="flex items-center justify-between text-xs font-bold text-amber-400"><span id="analysisCountryLabel">Analyse...</span><span>100%</span></div><div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden"><div class="w-full h-full bg-gradient-to-r from-amber-500 to-emerald-400 animate-scan"></div></div></div></div></section><section id="screen-dashboard" class="screen-view"><nav class="sticky top-0 z-40 glass-panel border-b border-zinc-800/80"><div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg></div><span class="font-display font-extrabold text-base text-white tracking-tight">BabiBeat <span class="text-amber-400">Connect</span></span></div><div class="flex items-center gap-2 sm:gap-3"><div id="userZoneChip" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-[11px] font-bold text-amber-300"></div><button type="button" onclick="openSqlModal()" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-[11px] font-bold text-emerald-400 transition">
 SQL
@@ -35,11 +35,16 @@ Vérifier & Débloquer
   telephone text not null,
   pays text not null,
   genre text,
-  verifie boolean default true,
+  otp_hash text,
+  verifie boolean default false,
   created_at timestamptz default now()
 );
 
+alter table public.utilisateurs_babibeat add column if not exists otp_hash text;
 alter table public.utilisateurs_babibeat enable row level security;
+drop policy if exists "Lecture utilisateurs" on public.utilisateurs_babibeat;
+drop policy if exists "Inscription utilisateurs" on public.utilisateurs_babibeat;
+drop policy if exists "Maj utilisateurs" on public.utilisateurs_babibeat;
 create policy "Lecture utilisateurs" on public.utilisateurs_babibeat for select using (true);
 create policy "Inscription utilisateurs" on public.utilisateurs_babibeat for insert with check (true);
 create policy "Maj utilisateurs" on public.utilisateurs_babibeat for update using (true);
@@ -61,12 +66,10 @@ create table if not exists public.paiements_wave (
 );
 
 alter table public.paiements_wave enable row level security;
-
-create policy "Lecture paiements par email"
-on public.paiements_wave for select using (true);
-
-create policy "Insertion paiements wave"
-on public.paiements_wave for insert with check (char_length(wave_tx_id) >= 6);</pre>
+drop policy if exists "Lecture paiements par email" on public.paiements_wave;
+drop policy if exists "Insertion paiements wave" on public.paiements_wave;
+create policy "Lecture paiements par email" on public.paiements_wave for select using (true);
+create policy "Insertion paiements wave" on public.paiements_wave for insert with check (char_length(wave_tx_id) >= 6);</pre>
 </div></div><script>const EMAILJS_PUBLIC_KEY = "behKiBm-m1_wBbo-h";
 const EMAILJS_SERVICE_ID = "service_uqrbage";
 const EMAILJS_TEMPLATE_ID = "template_e9anrml";
@@ -277,19 +280,32 @@ const LABELS_CATALOG = [
 let appState = {
   user: null,
   pendingUser: null,
-  generatedOtp: "",
+  generatedOtpHash: "",
   unlockedPasses: [],
   tickets: [],
   activeLabelId: null
 };
 
-// Nettoyage des anciennes données locales en cache pour ne pas pré-remplir les champs
+// Nettoyage systématique du cache local pour éviter toute fuite d'identité entre appareils ou sessions
 try {
   localStorage.removeItem("babibeat_v5_state");
 } catch (e) {}
 
-function persistState() {
-  // Sauvegarde uniquement en mémoire vive pour la session active (aucun stockage persistant sur l'appareil)
+// Empreinte SHA-256 pour ne jamais stocker le code OTP en clair dans la base Supabase
+async function hashOtpCode(email, otpCode) {
+  const raw = String(email || "").trim().toLowerCase() + ":" + String(otpCode || "").trim();
+  if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(raw);
+    const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  return btoa(raw);
+}
+
+function normalizePhone(phoneStr) {
+  return String(phoneStr || "").replace(/\D/g, "");
 }
 
 function escapeHtml(str) {
@@ -313,24 +329,28 @@ function showScreen(screenId) {
 }
 
 function generateSixDigitOtp() {
+  if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+    const arr = new Uint32Array(1);
+    window.crypto.getRandomValues(arr);
+    return String(100000 + (arr[0] % 900000));
+  }
   return String(Math.floor(100000 + Math.random() * 900000));
 }
 
 async function dispatchOtpEmail(userObj, otpCode) {
   const statusEl = document.getElementById("emailSendStatus");
   if (statusEl) {
-    statusEl.textContent = "Envoi de l'e-mail au client en cours...";
+    statusEl.textContent = "Envoi du code OTP par e-mail...";
     statusEl.className = "text-[11px] text-center text-amber-400 mb-6";
   }
   initEmailSdk();
   if (!window.emailjs || typeof window.emailjs.send !== "function") {
     if (statusEl) {
-      statusEl.textContent = "SDK EmailJS indisponible.";
+      statusEl.textContent = "Service d'envoi e-mail indisponible.";
       statusEl.className = "text-[11px] text-center text-rose-400 mb-6";
     }
     return false;
   }
-  // Envoi strictement dirigé vers l'e-mail du client (userObj.email)
   const templateParams = {
     to_email: userObj.email,
     recipient: userObj.email,
@@ -349,14 +369,14 @@ async function dispatchOtpEmail(userObj, otpCode) {
       publicKey: EMAILJS_PUBLIC_KEY
     });
     if (statusEl) {
-      statusEl.textContent = "Code OTP envoyé uniquement à " + userObj.email + ".";
+      statusEl.textContent = "Code OTP envoyé à " + userObj.email + ".";
       statusEl.className = "text-[11px] text-center text-emerald-400 mb-6";
     }
     return true;
   } catch (err) {
-    const detail = err && (err.text || err.message) ? (err.text || err.message) : "Erreur EmailJS";
+    const detail = err && (err.text || err.message) ? (err.text || err.message) : "Erreur lors de l'envoi";
     if (statusEl) {
-      statusEl.textContent = "Alerte EmailJS : " + detail;
+      statusEl.textContent = "Alerte e-mail : " + detail;
       statusEl.className = "text-[11px] text-center text-rose-400 mb-6";
     }
     return false;
@@ -374,18 +394,38 @@ document.getElementById("registerForm").addEventListener("submit", async functio
   const btn = document.getElementById("regSubmitBtn");
   const btnText = document.getElementById("regBtnText");
   errBox.classList.add("hidden");
+
   if (!name || !phone || !email) {
     errBox.textContent = "Veuillez remplir tous les champs.";
     errBox.classList.remove("hidden");
     return;
   }
+
   btn.disabled = true;
   btnText.textContent = "Envoi...";
   const otp = generateSixDigitOtp();
-  appState.generatedOtp = otp;
+  const otpHash = await hashOtpCode(email, otp);
+
+  appState.generatedOtpHash = otpHash;
   appState.pendingUser = { name, phone, email, country, genre, verified: false };
+
+  // Sauvegarde uniquement de l'empreinte chiffrée (otp_hash) dans Supabase — jamais le code OTP en clair
+  if (supabaseClient) {
+    try {
+      await supabaseClient.from("utilisateurs_babibeat").upsert([{
+        nom_artiste: name,
+        email: email,
+        telephone: phone,
+        pays: country,
+        genre: genre,
+        otp_hash: otpHash,
+        verifie: false
+      }], { onConflict: "email" });
+    } catch (err) {}
+  }
+
   document.getElementById("otpTargetEmail").textContent = email;
-  document.getElementById("otpFallbackBox").classList.add("hidden");
+  document.getElementById("otpError").classList.add("hidden");
   document.querySelectorAll(".otp-digit").forEach(inp => inp.value = "");
   showScreen("screen-otp");
   await dispatchOtpEmail(appState.pendingUser, otp);
@@ -398,7 +438,16 @@ document.getElementById("registerForm").addEventListener("submit", async functio
 async function resendOtpEmail() {
   if (!appState.pendingUser) return;
   const newOtp = generateSixDigitOtp();
-  appState.generatedOtp = newOtp;
+  const newHash = await hashOtpCode(appState.pendingUser.email, newOtp);
+  appState.generatedOtpHash = newHash;
+  if (supabaseClient) {
+    try {
+      await supabaseClient
+        .from("utilisateurs_babibeat")
+        .update({ otp_hash: newHash })
+        .eq("email", appState.pendingUser.email);
+    } catch (err) {}
+  }
   await dispatchOtpEmail(appState.pendingUser, newOtp);
 }
 
@@ -427,39 +476,87 @@ otpInputs.forEach((input, idx) => {
   });
 });
 
-function revealOtpCode() {
-  const box = document.getElementById("otpFallbackBox");
-  box.textContent = "Code : " + (appState.generatedOtp || "123456");
-  box.classList.remove("hidden");
-}
-
 document.getElementById("otpVerifyForm").addEventListener("submit", async function(e) {
   e.preventDefault();
   const entered = otpInputs.map(i => i.value.trim()).join("");
   const errBox = document.getElementById("otpError");
+  const verifyBtn = document.getElementById("otpVerifyBtn");
   errBox.classList.add("hidden");
-  if (entered.length !== 6 || entered !== appState.generatedOtp) {
-    errBox.textContent = "Code OTP incorrect.";
+
+  if (entered.length !== 6) {
+    errBox.textContent = "Veuillez saisir les 6 chiffres du code OTP.";
     errBox.classList.remove("hidden");
     return;
   }
-  if (appState.pendingUser) {
-    appState.pendingUser.verified = true;
-    appState.user = { ...appState.pendingUser };
-    // Enregistrement du compte client vérifié dans Supabase
+
+  verifyBtn.disabled = true;
+  verifyBtn.textContent = "Vérification...";
+
+  const targetEmail = (appState.pendingUser && appState.pendingUser.email) || document.getElementById("otpTargetEmail").textContent.trim().toLowerCase();
+  const enteredHash = await hashOtpCode(targetEmail, entered);
+  let isOtpValid = false;
+  let verifiedUserRecord = null;
+
+  // 1. Vérification par comparaison d'empreinte SHA-256 dans Supabase (compatible tous appareils)
+  if (supabaseClient && targetEmail) {
+    try {
+      const { data } = await supabaseClient
+        .from("utilisateurs_babibeat")
+        .select("*")
+        .eq("email", targetEmail)
+        .maybeSingle();
+
+      if (data && data.otp_hash && data.otp_hash === enteredHash) {
+        isOtpValid = true;
+        await supabaseClient
+          .from("utilisateurs_babibeat")
+          .update({ verifie: true, otp_hash: null })
+          .eq("email", targetEmail);
+
+        verifiedUserRecord = {
+          name: data.nom_artiste,
+          email: data.email,
+          phone: data.telephone,
+          country: data.pays,
+          genre: data.genre || "Rap Ivoire",
+          verified: true
+        };
+      }
+    } catch (err) {}
+  }
+
+  // 2. Fallback en mémoire locale si Supabase n'a pas répondu
+  if (!isOtpValid && appState.generatedOtpHash && enteredHash === appState.generatedOtpHash && appState.pendingUser) {
+    isOtpValid = true;
+    verifiedUserRecord = { ...appState.pendingUser, verified: true };
     if (supabaseClient) {
       try {
         await supabaseClient.from("utilisateurs_babibeat").upsert([{
-          nom_artiste: appState.user.name,
-          email: appState.user.email,
-          telephone: appState.user.phone,
-          pays: appState.user.country,
-          genre: appState.user.genre,
+          nom_artiste: verifiedUserRecord.name,
+          email: verifiedUserRecord.email,
+          telephone: verifiedUserRecord.phone,
+          pays: verifiedUserRecord.country,
+          genre: verifiedUserRecord.genre,
+          otp_hash: null,
           verifie: true
         }], { onConflict: "email" });
       } catch (err) {}
     }
   }
+
+  verifyBtn.disabled = false;
+  verifyBtn.textContent = "Valider";
+
+  if (!isOtpValid || !verifiedUserRecord) {
+    errBox.textContent = "Code OTP incorrect ou expiré.";
+    errBox.classList.remove("hidden");
+    return;
+  }
+
+  appState.user = verifiedUserRecord;
+  appState.pendingUser = null;
+  appState.generatedOtpHash = "";
+
   // Champs de connexion laissés vides par sécurité
   document.getElementById("loginEmail").value = "";
   document.getElementById("loginPhone").value = "";
@@ -467,7 +564,6 @@ document.getElementById("otpVerifyForm").addEventListener("submit", async functi
 });
 
 function goToLoginDirectly() {
-  // Toujours vider les champs à l'ouverture de l'écran de connexion
   document.getElementById("loginEmail").value = "";
   document.getElementById("loginPhone").value = "";
   document.getElementById("loginError").classList.add("hidden");
@@ -477,13 +573,24 @@ function goToLoginDirectly() {
 document.getElementById("captiveLoginForm").addEventListener("submit", async function(e) {
   e.preventDefault();
   const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-  const phone = document.getElementById("loginPhone").value.trim();
+  const phoneInput = document.getElementById("loginPhone").value.trim();
+  const cleanPhoneInput = normalizePhone(phoneInput);
   const errBox = document.getElementById("loginError");
+  const loginBtn = document.getElementById("loginSubmitBtn");
   errBox.classList.add("hidden");
+
+  if (!email || cleanPhoneInput.length < 6) {
+    errBox.textContent = "Veuillez saisir une adresse e-mail et un numéro WhatsApp valides.";
+    errBox.classList.remove("hidden");
+    return;
+  }
+
+  loginBtn.disabled = true;
+  loginBtn.textContent = "Vérification en cours...";
 
   let authenticatedUser = null;
 
-  // 1. Vérification dans Supabase si disponible
+  // 1. Vérification distante dans Supabase (permet la connexion depuis n'importe quel appareil)
   if (supabaseClient) {
     try {
       const { data } = await supabaseClient
@@ -491,11 +598,25 @@ document.getElementById("captiveLoginForm").addEventListener("submit", async fun
         .select("*")
         .eq("email", email)
         .maybeSingle();
+
       if (data && data.verifie) {
+        const dbCleanPhone = normalizePhone(data.telephone);
+        const phoneMatches =
+          dbCleanPhone === cleanPhoneInput ||
+          (dbCleanPhone.length >= 8 && cleanPhoneInput.length >= 8 && dbCleanPhone.slice(-8) === cleanPhoneInput.slice(-8));
+
+        if (!phoneMatches) {
+          loginBtn.disabled = false;
+          loginBtn.textContent = "Connexion";
+          errBox.textContent = "Le numéro WhatsApp ne correspond pas à ce compte.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
         authenticatedUser = {
           name: data.nom_artiste,
           email: data.email,
-          phone: phone || data.telephone,
+          phone: data.telephone,
           country: data.pays,
           genre: data.genre || "Rap Ivoire",
           verified: true
@@ -504,23 +625,26 @@ document.getElementById("captiveLoginForm").addEventListener("submit", async fun
     } catch (err) {}
   }
 
-  // 2. Fallback sur la session mémoire active si Supabase n'a pas encore la table
+  // 2. Fallback sur la session mémoire active si Supabase est inaccessible
   if (!authenticatedUser && appState.user && appState.user.verified && appState.user.email === email) {
-    authenticatedUser = {
-      ...appState.user,
-      phone: phone || appState.user.phone
-    };
+    const localCleanPhone = normalizePhone(appState.user.phone);
+    if (localCleanPhone === cleanPhoneInput || localCleanPhone.slice(-8) === cleanPhoneInput.slice(-8)) {
+      authenticatedUser = { ...appState.user };
+    }
   }
 
+  loginBtn.disabled = false;
+  loginBtn.textContent = "Connexion";
+
   if (!authenticatedUser) {
-    errBox.textContent = "Compte introuvable ou non vérifié. Veuillez vous inscrire et valider votre code OTP.";
+    errBox.textContent = "Compte introuvable ou non vérifié. Veuillez d'abord vous inscrire et valider votre code OTP.";
     errBox.classList.remove("hidden");
     return;
   }
 
   appState.user = authenticatedUser;
 
-  // Charger les pass/tickets existants de ce client depuis Supabase
+  // Chargement des pass et rendez-vous du client depuis Supabase sur cet appareil
   if (supabaseClient) {
     try {
       const { data: payments } = await supabaseClient
@@ -528,6 +652,7 @@ document.getElementById("captiveLoginForm").addEventListener("submit", async fun
         .select("*")
         .eq("email_artiste", authenticatedUser.email)
         .order("created_at", { ascending: false });
+
       if (payments && payments.length > 0) {
         appState.unlockedPasses = payments.map(p => ({
           labelId: p.label_id,
@@ -560,10 +685,9 @@ document.getElementById("captiveLoginForm").addEventListener("submit", async fun
 });
 
 function logoutAccount() {
-  // Effacement complet de la session et des champs formulaires
   appState.user = null;
   appState.pendingUser = null;
-  appState.generatedOtp = "";
+  appState.generatedOtpHash = "";
   appState.unlockedPasses = [];
   appState.tickets = [];
   try {
@@ -695,19 +819,22 @@ document.getElementById("waveVerifyForm").addEventListener("submit", async funct
   const fb = document.getElementById("verifyFeedback");
   const btn = document.getElementById("verifySubmitBtn");
   fb.classList.add("hidden");
+
   if (waveTxId.length < 6) {
     fb.textContent = "ID transaction Wave invalide.";
     fb.className = "text-xs rounded-xl p-3 bg-rose-500/10 border border-rose-500/30 text-rose-400";
     fb.classList.remove("hidden");
     return;
   }
+
   btn.disabled = true;
   btn.textContent = "Vérification...";
   const amount = tier === "producer" ? 5000 : 1800;
   const roleLabel = tier === "producer" ? "Producteur Financier" : "Manager Pro";
+
   if (supabaseClient && appState.user) {
     try {
-      await supabaseClient.from("paiements_wave").insert([{
+      const { error } = await supabaseClient.from("paiements_wave").insert([{
         email_artiste: appState.user.email,
         nom_artiste: appState.user.name,
         pays: appState.user.country,
@@ -719,8 +846,17 @@ document.getElementById("waveVerifyForm").addEventListener("submit", async funct
         date_rdv: dateRdv,
         lien_demo: lienDemo
       }]);
+      if (error && error.code === "23505") {
+        btn.disabled = false;
+        btn.textContent = "Vérifier & Débloquer";
+        fb.textContent = "Cet ID de transaction Wave a déjà été utilisé.";
+        fb.className = "text-xs rounded-xl p-3 bg-rose-500/10 border border-rose-500/30 text-rose-400";
+        fb.classList.remove("hidden");
+        return;
+      }
     } catch (err) {}
   }
+
   appState.unlockedPasses = appState.unlockedPasses.filter(p => p.labelId !== label.id);
   appState.unlockedPasses.push({ labelId: label.id, tier, waveTxId });
   appState.tickets.unshift({
@@ -731,6 +867,7 @@ document.getElementById("waveVerifyForm").addEventListener("submit", async funct
     waveTxId,
     date: dateRdv
   });
+
   btn.disabled = false;
   btn.textContent = "Vérifier & Débloquer";
   closePaymentModal();
