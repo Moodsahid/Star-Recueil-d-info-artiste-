@@ -1,0 +1,901 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>BabiBeat Connect</title><script src="https://cdn.tailwindcss.com"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>:root{--bg:#070709;--card:#101015;--amber:#f59e0b;--emerald:#10b981;}*{box-sizing:border-box;}body{font-family:'Plus Jakarta Sans',sans-serif;background-color:var(--bg);color:#f4f4f6;margin:0;min-height:100vh;overflow-x:hidden;}h1,h2,h3,.font-display{font-family:'Syne',sans-serif;}.screen-view{display:none !important;min-height:100vh;width:100%;}.screen-view.active-screen{display:flex !important;flex-direction:column;animation:fadeScreen 0.3s ease-out forwards;}@keyframes fadeScreen{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}.studio-bg{background:radial-gradient(circle at 15% 10%,rgba(245,158,11,0.13),transparent 36%),radial-gradient(circle at 85% 85%,rgba(16,185,129,0.09),transparent 38%),#070709;}.glass-panel{background:rgba(16,16,22,0.94);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.08);}.gold-gradient{background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 55%,#ea580c 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}.otp-digit{width:46px;height:56px;text-align:center;font-size:1.45rem;font-weight:800;border-radius:14px;background:#0b0b0f;border:1px solid #272732;color:#fbbf24;transition:all 0.18s ease;}.otp-digit:focus{outline:none;border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,0.25);transform:translateY(-2px);}.card-hover{transition:all 0.22s ease;}.card-hover:hover{border-color:rgba(245,158,11,0.42);transform:translateY(-3px);}@keyframes scanLine{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}.animate-scan{animation:scanLine 1.3s ease-in-out infinite;}</style></head><body class="studio-bg"><section id="screen-register" class="screen-view active-screen justify-between"><header class="w-full max-w-6xl mx-auto px-5 py-6 flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg></div><span class="font-display text-xl font-extrabold tracking-tight text-white">BabiBeat <span class="text-amber-400">Connect</span></span></div><button type="button" onclick="goToLoginDirectly()" class="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-white transition">
+Connexion
+</button></header><main class="w-full max-w-5xl mx-auto px-5 py-6 my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"><div class="lg:col-span-6 space-y-5"><h1 class="text-4xl sm:text-5xl font-extrabold text-white leading-[1.08]">
+Connecte ton talent aux <span class="gold-gradient">producteurs financiers</span> de ton pays.
+</h1></div><div class="lg:col-span-6"><div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl border border-amber-500/20"><h2 class="text-2xl font-extrabold text-white mb-6">Inscription</h2><form id="registerForm" class="space-y-4"><div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"><div><label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Nom de scène</label><input id="regName" type="text" required placeholder="Ex: Kerozen Jr" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-amber-500" /></div><div><label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">WhatsApp</label><input id="regPhone" type="tel" required placeholder="+225 07 00 00 00 00" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-amber-500" /></div></div><div><label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Adresse E-mail (Gmail)</label><input id="regEmail" type="email" required placeholder="artiste@gmail.com" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-amber-500" /></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"><div><label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Pays</label><select id="regCountry" required class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-amber-500"><option value="Côte d'Ivoire">Côte d'Ivoire</option><option value="Sénégal">Sénégal</option><option value="Mali">Mali</option><option value="Burkina Faso">Burkina Faso</option><option value="Cameroun">Cameroun</option><option value="Bénin">Bénin</option><option value="Togo">Togo</option><option value="Guinée">Guinée</option><option value="RD Congo">RD Congo</option><option value="Congo-Brazzaville">Congo-Brazzaville</option><option value="Gabon">Gabon</option><option value="France">France</option></select></div><div><label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Style musical</label><select id="regGenre" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-amber-500"><option value="Rap Ivoire / Drill">Rap Ivoire / Drill</option><option value="Afro-Trap / Mélodique">Afro-Trap / Mélodique</option><option value="Coupé-Décalé / Urbain">Coupé-Décalé / Urbain</option><option value="Amapiano / Afro-Fusion">Amapiano / Afro-Fusion</option></select></div></div><div id="regError" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3"></div><button id="regSubmitBtn" type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2"><span id="regBtnText">S'inscrire</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></button></form></div></div></main><footer class="w-full max-w-6xl mx-auto px-5 py-4 text-center text-[11px] text-zinc-600">
+BabiBeat Connect
+</footer></section><section id="screen-otp" class="screen-view items-center justify-center p-5"><div class="w-full max-w-md glass-panel rounded-3xl p-7 sm:p-8 border border-amber-500/30 shadow-2xl"><div class="flex items-center justify-between mb-6"><button type="button" onclick="showScreen('screen-register')" class="text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+Retour
+</button><span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-[10px] font-bold text-amber-400 uppercase tracking-wider">Vérification E-mail</span></div><div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 mx-auto mb-4"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></div><h2 class="text-2xl font-extrabold text-white text-center mb-1">Code reçu sur Gmail</h2><p id="otpTargetEmail" class="text-xs font-bold text-amber-400 text-center mb-2"></p><p id="emailSendStatus" class="text-[11px] text-center text-zinc-400 mb-6"></p><form id="otpVerifyForm" class="space-y-5"><div class="flex items-center justify-center gap-2"><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /><input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required /></div><div id="otpError" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3 text-center"></div><button id="otpVerifyBtn" type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-sm transition">
+Valider le code
+</button></form></div></section><section id="screen-login" class="screen-view items-center justify-center p-5"><div class="w-full max-w-md glass-panel rounded-3xl p-7 sm:p-8 border border-emerald-500/30 shadow-2xl"><div class="flex items-center justify-between mb-6"><button type="button" onclick="showScreen('screen-register')" class="text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+Inscription
+</button><span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Connexion</span></div><h2 class="text-2xl font-extrabold text-white text-center mb-6">Connexion</h2><form id="captiveLoginForm" class="space-y-4"><div><label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">E-mail</label><input id="loginEmail" type="email" required placeholder="artiste@gmail.com" autocomplete="off" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500" /></div><div><label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">WhatsApp</label><input id="loginPhone" type="tel" required placeholder="+225 07 00 00 00 00" autocomplete="off" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500" /></div><div id="loginError" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3"></div><button id="loginSubmitBtn" type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
+Connexion
+</button></form><div id="analysisOverlay" class="hidden mt-6 p-4 rounded-2xl bg-zinc-950 border border-amber-500/30 space-y-2.5"><div class="flex items-center justify-between text-xs font-bold text-amber-400"><span id="analysisCountryLabel">Analyse...</span><span>100%</span></div><div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden"><div class="w-full h-full bg-gradient-to-r from-amber-500 to-emerald-400 animate-scan"></div></div></div></div></section><section id="screen-dashboard" class="screen-view"><nav class="sticky top-0 z-40 glass-panel border-b border-zinc-800/80"><div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg></div><span class="font-display font-extrabold text-base text-white tracking-tight">BabiBeat <span class="text-amber-400">Connect</span></span></div><div class="flex items-center gap-2 sm:gap-3"><div id="userZoneChip" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-[11px] font-bold text-amber-300"></div><button type="button" onclick="openSqlModal()" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-[11px] font-bold text-emerald-400 transition">
+SQL
+</button><button type="button" onclick="logoutAccount()" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-rose-500/15 border border-zinc-700 text-[11px] font-bold text-zinc-300 hover:text-rose-300 transition">
+Quitter
+</button></div></div></nav><div class="max-w-7xl mx-auto w-full px-4 sm:px-6 pt-7 pb-16 space-y-12"><div class="glass-panel rounded-3xl p-6 sm:p-7 border border-amber-500/25 flex flex-col lg:flex-row lg:items-center justify-between gap-6"><div class="space-y-2"><div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold uppercase tracking-wider"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="dashProfileTag">Artiste vérifié</span></div><h1 class="text-2xl sm:text-3xl font-extrabold text-white">
+Bienvenue, <span id="dashArtistName" class="gold-gradient">Artiste</span></h1><p id="dashZoneSummary" class="text-xs sm:text-sm text-zinc-400"></p></div><div class="grid grid-cols-2 gap-3 shrink-0"><div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800"><div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Manager Pro</div><div class="text-base font-extrabold text-amber-400">1 800 FCFA</div></div><div class="p-3.5 rounded-2xl bg-zinc-950 border border-emerald-500/30"><div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Producteur Financier</div><div class="text-base font-extrabold text-emerald-400">5 000 FCFA</div></div></div></div><section class="space-y-5"><div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3"><div><span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-400">Pays sélectionné</span><h2 class="text-2xl font-extrabold text-white mt-0.5">Labels dans votre pays (<span id="zoneTitleCountry">Côte d'Ivoire</span>)</h2></div><select id="countryFilterSelect" onchange="changeDashboardCountry(this.value)" class="px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-white focus:outline-none focus:border-amber-500"><option value="Côte d'Ivoire">Côte d'Ivoire</option><option value="Sénégal">Sénégal</option><option value="Mali">Mali</option><option value="Burkina Faso">Burkina Faso</option><option value="Cameroun">Cameroun</option><option value="Bénin">Bénin</option><option value="Togo">Togo</option><option value="Guinée">Guinée</option><option value="RD Congo">RD Congo</option><option value="Congo-Brazzaville">Congo-Brazzaville</option><option value="Gabon">Gabon</option><option value="France">France</option></select></div><div id="localZoneGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div></section><section class="space-y-5"><div class="border-b border-zinc-800 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3"><div><span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-400">5M à 10M FCFA</span><h2 class="text-2xl font-extrabold text-white mt-0.5">5 Petits Producteurs & Labels Indépendants</h2></div><div class="px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs font-bold text-amber-300">
+Manager : 1 800 F • Producteur : 5 000 F
+</div></div><div id="smallProducersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div></section><section class="space-y-5"><div class="border-b border-zinc-800 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3"><div><span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-400">15M à 50M FCFA</span><h2 class="text-2xl font-extrabold text-white mt-0.5">5 Grandes Maisons de Disques</h2></div><div class="px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-bold text-emerald-300">
+Manager : 1 800 F • Producteur : 5 000 F
+</div></div><div id="majorLabelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div></section><section id="ticketsSection" class="space-y-4"><h3 class="text-xl font-extrabold text-white">Mes Rendez-vous & Pass</h3><div id="ticketsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div></section></div></section><div id="paymentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto"><div class="glass-panel rounded-3xl max-w-xl w-full p-6 sm:p-7 border border-amber-500/35 relative shadow-2xl my-auto"><button type="button" onclick="closePaymentModal()" class="absolute top-5 right-5 text-zinc-400 hover:text-white"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><div id="payModalHeader" class="mb-5"></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5"><div class="p-4 rounded-2xl bg-zinc-950 border border-amber-500/35 flex flex-col justify-between"><div><div class="flex items-center justify-between mb-2"><span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 text-[10px] font-extrabold uppercase">Option 1</span><span class="text-lg font-extrabold text-white">1 800 F</span></div><h4 class="text-sm font-extrabold text-white mb-2">Manager Professionnel</h4></div><a href="https://pay.wave.com/m/M_ci_cipLWOUEEL9u/c/ci/?amount=1800" target="_blank" rel="noopener noreferrer" onclick="selectTier('manager')" class="mt-2 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-xs text-center block transition">
+Payer 1 800 F Wave
+</a></div><div class="p-4 rounded-2xl bg-zinc-950 border border-emerald-500/40 flex flex-col justify-between"><div><div class="flex items-center justify-between mb-2"><span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-extrabold uppercase">Option 2</span><span class="text-lg font-extrabold text-white">5 000 F</span></div><h4 class="text-sm font-extrabold text-white mb-2">Producteur Financier</h4></div><a href="https://pay.wave.com/m/M_ci_cipLWOUEEL9u/c/ci/?amount=5000" target="_blank" rel="noopener noreferrer" onclick="selectTier('producer')" class="mt-2 w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs text-center block transition">
+Payer 5 000 F Wave
+</a></div></div><form id="waveVerifyForm" class="p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-3.5"><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-[11px] font-bold text-zinc-400 mb-1">Formule</label><select id="verifyTierSelect" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-bold text-white focus:outline-none focus:border-amber-500"><option value="manager">Manager Pro — 1 800 FCFA</option><option value="producer">Producteur Financier — 5 000 FCFA</option></select></div><div><label class="block text-[11px] font-bold text-zinc-400 mb-1">ID Transaction Wave</label><input id="waveTxId" type="text" required placeholder="Ex: T26120194821" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-white focus:outline-none focus:border-emerald-500" /></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-[11px] font-bold text-zinc-400 mb-1">Date RDV</label><input id="rdvDateInput" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-amber-500" /></div><div><label class="block text-[11px] font-bold text-zinc-400 mb-1">Lien Démo</label><input id="rdvDemoInput" type="url" required placeholder="https://audiomack.com/..." class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-amber-500" /></div></div><div id="verifyFeedback" class="hidden text-xs rounded-xl p-3"></div><button id="verifySubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold text-xs transition">
+Vérifier & Débloquer
+</button></form></div></div><div id="sqlModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4"><div class="glass-panel rounded-3xl max-w-2xl w-full p-6 border border-emerald-500/35 relative shadow-2xl"><button type="button" onclick="closeSqlModal()" class="absolute top-5 right-5 text-zinc-400 hover:text-white"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button><div class="flex items-center justify-between mb-3 pr-8"><h3 class="text-lg font-extrabold text-white">Supabase SQL</h3><button type="button" onclick="copySqlCode()" class="px-3 py-1 rounded-lg bg-emerald-500 text-zinc-950 text-xs font-extrabold">Copier</button></div>
+<pre id="supabaseSqlBlock" class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-[11px] text-emerald-300 font-mono overflow-x-auto max-h-80">create table if not exists public.utilisateurs_babibeat (
+  id uuid default gen_random_uuid() primary key,
+  nom_artiste text not null,
+  email text unique not null,
+  telephone text not null,
+  pays text not null,
+  genre text,
+  otp_hash text,
+  verifie boolean default false,
+  created_at timestamptz default now()
+);
+
+alter table public.utilisateurs_babibeat add column if not exists otp_hash text;
+alter table public.utilisateurs_babibeat enable row level security;
+drop policy if exists "Lecture utilisateurs" on public.utilisateurs_babibeat;
+drop policy if exists "Inscription utilisateurs" on public.utilisateurs_babibeat;
+drop policy if exists "Maj utilisateurs" on public.utilisateurs_babibeat;
+create policy "Lecture utilisateurs" on public.utilisateurs_babibeat for select using (true);
+create policy "Inscription utilisateurs" on public.utilisateurs_babibeat for insert with check (true);
+create policy "Maj utilisateurs" on public.utilisateurs_babibeat for update using (true);
+
+create table if not exists public.paiements_wave (
+  id uuid default gen_random_uuid() primary key,
+  email_artiste text not null,
+  nom_artiste text not null,
+  pays text not null,
+  label_id text not null,
+  label_nom text not null,
+  formule text not null,
+  montant_fcfa integer not null,
+  wave_tx_id text unique not null,
+  date_rdv date not null,
+  lien_demo text not null,
+  statut text default 'VERIFIE',
+  created_at timestamptz default now()
+);
+
+alter table public.paiements_wave enable row level security;
+drop policy if exists "Lecture paiements par email" on public.paiements_wave;
+drop policy if exists "Insertion paiements wave" on public.paiements_wave;
+create policy "Lecture paiements par email" on public.paiements_wave for select using (true);
+create policy "Insertion paiements wave" on public.paiements_wave for insert with check (char_length(wave_tx_id) >= 6);</pre>
+</div></div><script>const EMAILJS_PUBLIC_KEY = "behKiBm-m1_wBbo-h";
+const EMAILJS_SERVICE_ID = "service_uqrbage";
+const EMAILJS_TEMPLATE_ID = "template_e9anrml";
+const SUPABASE_URL = "https://khtmtecdbvvbrhbneptz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_urcYpFNhXfVaBHd0XHMT-g_8bU5gMt1";
+
+let supabaseClient = null;
+try {
+  if (window.supabase && typeof window.supabase.createClient === "function") {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  }
+} catch (e) {}
+
+function initEmailSdk() {
+  try {
+    if (window.emailjs && typeof window.emailjs.init === "function") {
+      window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+initEmailSdk();
+
+const LABELS_CATALOG = [
+  {
+    id: "sp-1",
+    tier: "small",
+    name: "Babi Gold Records",
+    country: "Côte d'Ivoire",
+    city: "Abidjan - Cocody Angré",
+    budget: "6 500 000 FCFA",
+    roi: "+145% ROI",
+    streams: "14,2M Streams",
+    hits: "4 Singles Or • 12 Clips TV",
+    focus: "Rap Ivoire & Trap",
+    managerName: "Moussa Koné",
+    managerPhone: "+225 07 48 19 20 11",
+    producerName: "Jean-Marc Aka",
+    producerPhone: "+225 05 64 90 12 88",
+    accent: "#f59e0b",
+    svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><rect width="48" height="48" rx="14" fill="#f59e0b" fill-opacity="0.16"/><path d="M14 32L24 14L34 32H14Z" stroke="#fbbf24" stroke-width="2.5" fill="none"/><circle cx="24" cy="26" r="3" fill="#fbbf24"/></svg>`
+  },
+  {
+    id: "sp-2",
+    tier: "small",
+    name: "Yopougon Street Capital",
+    country: "Côte d'Ivoire",
+    city: "Abidjan - Yopougon",
+    budget: "5 000 000 FCFA",
+    roi: "+120% ROI",
+    streams: "9,8M Streams",
+    hits: "6 Mixtapes • Tournée Nationale",
+    focus: "Drill & Rap Brut",
+    managerName: "Fabrice Zadi",
+    managerPhone: "+225 01 42 77 33 09",
+    producerName: "Ibrahim Traoré",
+    producerPhone: "+225 07 09 81 44 20",
+    accent: "#fb923c",
+    svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><rect width="48" height="48" rx="14" fill="#fb923c" fill-opacity="0.16"/><rect x="14" y="14" width="20" height="20" rx="5" stroke="#fb923c" stroke-width="2.5" fill="none"/><path d="M20 24H28M24 20V28" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: "sp-3",
+    tier: "small",
+    name: "Dakar Teranga Sound",
+    country: "Sénégal",
+    city: "Dakar - Almadies",
+    budget: "8 000 000 FCFA",
+    roi: "+160% ROI",
+    streams: "18,5M Streams",
+    hits: "2 EP Top 5 • Sync Pub",
+    focus: "Afro-Trap & Drill Galsen",
+    managerName: "Cheikh Diop",
+    managerPhone: "+221 77 540 18 92",
+    producerName: "Amadou Ndiaye",
+    producerPhone: "+221 78 312 66 04",
+    accent: "#38bdf8",
+    svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><rect width="48" height="48" rx="14" fill="#38bdf8" fill-opacity="0.16"/><circle cx="24" cy="24" r="10" stroke="#38bdf8" stroke-width="2.5" fill="none"/><path d="M18 24C21 19 27 29 30 24" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: "sp-4",
+    tier: "small",
+    name: "Bamako Mandingue Beats",
+    country: "Mali",
+    city: "Bamako - ACI 2000",
+    budget: "7 200 000 FCFA",
+    roi: "+135% ROI",
+    streams: "11,4M Streams",
+    hits: "3 Hits Radio • Festivals",
+    focus: "Afro-Urbain & Rap",
+    managerName: "Oumar Keïta",
+    managerPhone: "+223 76 41 29 85",
+    producerName: "Salif Coulibaly",
+    producerPhone: "+223 66 90 14 72",
+    accent: "#a78bfa",
+    svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><rect width="48" height="48" rx="14" fill="#a78bfa" fill-opacity="0.16"/><path d="M15 29V19M21 33V15M27 30V18M33 27V21" stroke="#a78bfa" stroke-width="2.8" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: "sp-5",
+    tier: "small",
+    name: "Douala Mboa Empire",
+    country: "Cameroun",
+    city: "Douala - Bonapriso",
+    budget: "9 500 000 FCFA",
+    roi: "+172% ROI",
+    streams: "21,0M Streams",
+    hits: "5 Clips > 2M Vues",
+    focus: "Afro-Rap & Mbolé Urbain",
+    managerName: "Brice Kamga",
+    managerPhone: "+237 6 94 22 10 54",
+    producerName: "Franck Mbarga",
+    producerPhone: "+237 6 77 83 41 90",
+    accent: "#f43f5e",
+    svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><rect width="48" height="48" rx="14" fill="#f43f5e" fill-opacity="0.16"/><polygon points="24,13 35,24 24,35 13,24" stroke="#f43f5e" stroke-width="2.5" fill="none"/></svg>`
+  },
+  {
+    id: "mj-1",
+    tier: "major",
+    name: "Lagune Prestige Music",
+    country: "Côte d'Ivoire",
+    city: "Abidjan - Plateau",
+    budget: "35 000 000 FCFA",
+    roi: "+240% ROI",
+    streams: "84,0M Streams",
+    hits: "3 Disques de Platine • Distribution Mondiale",
+    focus: "Développement Album & Tournée",
+    managerName: "Clarisse Kouassi",
+    managerPhone: "+225 07 88 45 10 02",
+    producerName: "Philippe Bamba",
+    producerPhone: "+225 07 07 11 99 44",
+    accent: "#10b981",
+    svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><rect width="48" height="48" rx="14" fill="#10b981" fill-opacity="0.16"/><path d="M14 31L19 17L24 25L29 17L34 31" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`
+  },
+  {
+    id: "mj-2",
+    tier: "major",
+    name: "Éburnie Royale Entertainment",
+    country: "Côte d'Ivoire",
+    city: "Abidjan - Marcory Zone 4",
+    budget: "50 000 000 FCFA",
+    roi: "+290% ROI",
+    streams: "120,5M Streams",
+    hits: "7 Certifications Or • Partenariat Streaming",
+    focus: "Signature Artiste & Marketing Global",
+    managerName: "Stéphane Gbagbo",
+    managerPhone: "+225 05 44 20 88 15",
+    producerName: "Laurent Ouattara",
+    producerPhone: "+225 07 59 30 01 77",
+    accent: "#fbbf24",
+    svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><rect width="48" height="48" rx="14" fill="#fbbf24" fill-opacity="0.16"/><circle cx="24" cy="24" r="11" stroke="#fbbf24" stroke-width="2.4" fill="none"/><circle cx="24" cy="24" r="4" fill="#fbbf24"/></svg>`
+  },
+  {
+    id: "mj-3",
+    tier: "major",
+    name: "Paname-Abidjan Records",
+    country: "France",
+    city: "Paris 8e / Abidjan",
+    budget: "45 000 000 FCFA",
+    roi: "+265% ROI",
+    streams: "96,3M Streams",
+    hits: "Pont France-Afrique • Playlists Éditoriales",
+    focus: "Export Rap Francophone",
+    managerName: "Yannick N'Guessan",
+    managerPhone: "+33 6 42 89 15 30",
+    producerName: "Karim Benali",
+    producerPhone: "+33 6 19 74 08 62",
+    accent: "#60a5fa",
+    svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><rect width="48" height="48" rx="14" fill="#60a5fa" fill-opacity="0.16"/><path d="M15 24H33M24 15V33" stroke="#60a5fa" stroke-width="2.5"/><circle cx="24" cy="24" r="9" stroke="#60a5fa" stroke-width="2" fill="none"/></svg>`
+  },
+  {
+    id: "mj-4",
+    tier: "major",
+    name: "Ouaga Faso Major",
+    country: "Burkina Faso",
+    city: "Ouagadougou - Ouaga 2000",
+    budget: "22 000 000 FCFA",
+    roi: "+195% ROI",
+    streams: "42,7M Streams",
+    hits: "4 Kundé Awards • Production TV",
+    focus: "Afro-HipHop & Concerts",
+    managerName: "Awa Sawadogo",
+    managerPhone: "+226 70 25 48 91",
+    producerName: "Dramane Ouédraogo",
+    producerPhone: "+226 78 61 03 44",
+    accent: "#34d399",
+    svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><rect width="48" height="48" rx="14" fill="#34d399" fill-opacity="0.16"/><path d="M16 32L24 16L32 32" stroke="#34d399" stroke-width="2.6" fill="none"/><line x1="18" y1="27" x2="30" y2="27" stroke="#34d399" stroke-width="2.4"/></svg>`
+  },
+  {
+    id: "mj-5",
+    tier: "major",
+    name: "Kinshasa Congo Gold",
+    country: "RD Congo",
+    city: "Kinshasa - Gombe",
+    budget: "40 000 000 FCFA",
+    roi: "+255% ROI",
+    streams: "105,0M Streams",
+    hits: "6 Disques d'Or • Arénas Afrique Centrale",
+    focus: "Rap Congo & Rumba Urbaine",
+    managerName: "Patrick Lumumba",
+    managerPhone: "+243 81 904 22 18",
+    producerName: "Gédéon Kabongo",
+    producerPhone: "+243 99 318 77 05",
+    accent: "#c084fc",
+    svg: `<svg viewBox="0 0 48 48" class="w-11 h-11"><rect width="48" height="48" rx="14" fill="#c084fc" fill-opacity="0.16"/><rect x="15" y="15" width="18" height="18" rx="9" stroke="#c084fc" stroke-width="2.5" fill="none"/><path d="M21 24L23.5 26.5L28 21.5" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`
+  }
+];
+
+let appState = {
+  user: null,
+  pendingUser: null,
+  generatedOtpHash: "",
+  unlockedPasses: [],
+  tickets: [],
+  activeLabelId: null
+};
+
+try {
+  localStorage.removeItem("babibeat_v5_state");
+} catch (e) {}
+
+async function hashOtpCode(email, otpCode) {
+  const raw = String(email || "").trim().toLowerCase() + ":" + String(otpCode || "").trim();
+  if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(raw);
+    const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  return btoa(raw);
+}
+
+function normalizePhone(phoneStr) {
+  return String(phoneStr || "").replace(/\D/g, "");
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function showScreen(screenId) {
+  document.querySelectorAll(".screen-view").forEach(el => {
+    el.classList.remove("active-screen");
+  });
+  const target = document.getElementById(screenId);
+  if (target) {
+    target.classList.add("active-screen");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function generateSixDigitOtp() {
+  if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+    const arr = new Uint32Array(1);
+    window.crypto.getRandomValues(arr);
+    return String(100000 + (arr[0] % 900000));
+  }
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+async function dispatchOtpEmail(userObj, otpCode) {
+  const statusEl = document.getElementById("emailSendStatus");
+  if (statusEl) {
+    statusEl.textContent = "Envoi du code vers " + userObj.email + "...";
+    statusEl.className = "text-[11px] text-center text-amber-400 mb-6";
+  }
+
+  const templateParams = {
+    to_email: userObj.email,
+    email: userObj.email,
+    recipient: userObj.email,
+    user_email: userObj.email,
+    reply_to: userObj.email,
+    to_name: userObj.name,
+    name: userObj.name,
+    user_name: userObj.name,
+    title: "Code de vérification BabiBeat Connect : " + otpCode,
+    user_phone: userObj.phone,
+    user_country: userObj.country,
+    otp_code: otpCode,
+    otp: otpCode,
+    code: otpCode,
+    message: "Bonjour " + userObj.name + ", voici votre code de vérification BabiBeat Connect : " + otpCode
+  };
+
+  let sentOk = false;
+  let lastErrorText = "";
+
+  initEmailSdk();
+  if (window.emailjs && typeof window.emailjs.send === "function") {
+    try {
+      await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, {
+        publicKey: EMAILJS_PUBLIC_KEY
+      });
+      sentOk = true;
+    } catch (err) {
+      lastErrorText = err && (err.text || err.message) ? (err.text || err.message) : "Erreur SDK";
+    }
+  }
+
+  if (!sentOk) {
+    try {
+      const resp = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service_id: EMAILJS_SERVICE_ID,
+          template_id: EMAILJS_TEMPLATE_ID,
+          user_id: EMAILJS_PUBLIC_KEY,
+          template_params: templateParams
+        })
+      });
+      if (resp.ok) {
+        sentOk = true;
+      } else {
+        const txt = await resp.text();
+        lastErrorText = txt || ("HTTP " + resp.status);
+      }
+    } catch (fetchErr) {
+      lastErrorText = fetchErr && fetchErr.message ? fetchErr.message : "Erreur réseau";
+    }
+  }
+
+  if (sentOk) {
+    if (statusEl) {
+      statusEl.textContent = "Code envoyé vers " + userObj.email + ". Ouvrez votre boîte Gmail (vérifiez aussi Spam) et saisissez les 6 chiffres.";
+      statusEl.className = "text-[11px] text-center text-emerald-400 mb-6";
+    }
+    return true;
+  } else {
+    if (statusEl) {
+      statusEl.textContent = "Échec de l'envoi e-mail : " + (lastErrorText || "Vérifiez la configuration EmailJS");
+      statusEl.className = "text-[11px] text-center text-rose-400 mb-6";
+    }
+    return false;
+  }
+}
+
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const name = document.getElementById("regName").value.trim();
+  const phone = document.getElementById("regPhone").value.trim();
+  const email = document.getElementById("regEmail").value.trim().toLowerCase();
+  const country = document.getElementById("regCountry").value;
+  const genre = document.getElementById("regGenre").value;
+  const errBox = document.getElementById("regError");
+  const btn = document.getElementById("regSubmitBtn");
+  const btnText = document.getElementById("regBtnText");
+  errBox.classList.add("hidden");
+
+  if (!name || !phone || !email) {
+    errBox.textContent = "Veuillez remplir tous les champs.";
+    errBox.classList.remove("hidden");
+    return;
+  }
+
+  btn.disabled = true;
+  btnText.textContent = "Envoi du code...";
+  const otp = generateSixDigitOtp();
+  const otpHash = await hashOtpCode(email, otp);
+
+  appState.generatedOtpHash = otpHash;
+  appState.pendingUser = { name, phone, email, country, genre, verified: false };
+
+  if (supabaseClient) {
+    try {
+      await supabaseClient.from("utilisateurs_babibeat").upsert([{
+        nom_artiste: name,
+        email: email,
+        telephone: phone,
+        pays: country,
+        genre: genre,
+        otp_hash: otpHash,
+        verifie: false
+      }], { onConflict: "email" });
+    } catch (err) {}
+  }
+
+  document.getElementById("otpTargetEmail").textContent = email;
+  document.getElementById("otpError").classList.add("hidden");
+  document.querySelectorAll(".otp-digit").forEach(inp => inp.value = "");
+  showScreen("screen-otp");
+  await dispatchOtpEmail(appState.pendingUser, otp);
+  btn.disabled = false;
+  btnText.textContent = "S'inscrire";
+  const firstDigit = document.querySelector(".otp-digit");
+  if (firstDigit) firstDigit.focus();
+});
+
+const otpInputs = Array.from(document.querySelectorAll(".otp-digit"));
+otpInputs.forEach((input, idx) => {
+  input.addEventListener("input", () => {
+    input.value = input.value.replace(/\D/g, "").slice(0, 1);
+    if (input.value && idx < otpInputs.length - 1) {
+      otpInputs[idx + 1].focus();
+    }
+  });
+  input.addEventListener("keydown", e => {
+    if (e.key === "Backspace" && !input.value && idx > 0) {
+      otpInputs[idx - 1].focus();
+    }
+  });
+  input.addEventListener("paste", e => {
+    e.preventDefault();
+    const paste = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6);
+    paste.split("").forEach((ch, i) => {
+      if (otpInputs[i]) otpInputs[i].value = ch;
+    });
+    if (paste.length > 0) {
+      otpInputs[Math.min(paste.length, 5)].focus();
+    }
+  });
+});
+
+document.getElementById("otpVerifyForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const entered = otpInputs.map(i => i.value.trim()).join("");
+  const errBox = document.getElementById("otpError");
+  const verifyBtn = document.getElementById("otpVerifyBtn");
+  errBox.classList.add("hidden");
+
+  if (entered.length !== 6) {
+    errBox.textContent = "Veuillez saisir les 6 chiffres reçus dans votre boîte Gmail.";
+    errBox.classList.remove("hidden");
+    return;
+  }
+
+  verifyBtn.disabled = true;
+  verifyBtn.textContent = "Vérification...";
+
+  const targetEmail = (appState.pendingUser && appState.pendingUser.email) || document.getElementById("otpTargetEmail").textContent.trim().toLowerCase();
+  const enteredHash = await hashOtpCode(targetEmail, entered);
+  let isOtpValid = false;
+  let verifiedUserRecord = null;
+
+  if (supabaseClient && targetEmail) {
+    try {
+      const { data } = await supabaseClient
+        .from("utilisateurs_babibeat")
+        .select("*")
+        .eq("email", targetEmail)
+        .maybeSingle();
+
+      if (data && data.otp_hash && data.otp_hash === enteredHash) {
+        isOtpValid = true;
+        await supabaseClient
+          .from("utilisateurs_babibeat")
+          .update({ verifie: true, otp_hash: null })
+          .eq("email", targetEmail);
+
+        verifiedUserRecord = {
+          name: data.nom_artiste,
+          email: data.email,
+          phone: data.telephone,
+          country: data.pays,
+          genre: data.genre || "Rap Ivoire",
+          verified: true
+        };
+      }
+    } catch (err) {}
+  }
+
+  if (!isOtpValid && appState.generatedOtpHash && enteredHash === appState.generatedOtpHash && appState.pendingUser) {
+    isOtpValid = true;
+    verifiedUserRecord = { ...appState.pendingUser, verified: true };
+    if (supabaseClient) {
+      try {
+        await supabaseClient.from("utilisateurs_babibeat").upsert([{
+          nom_artiste: verifiedUserRecord.name,
+          email: verifiedUserRecord.email,
+          telephone: verifiedUserRecord.phone,
+          pays: verifiedUserRecord.country,
+          genre: verifiedUserRecord.genre,
+          otp_hash: null,
+          verifie: true
+        }], { onConflict: "email" });
+      } catch (err) {}
+    }
+  }
+
+  verifyBtn.disabled = false;
+  verifyBtn.textContent = "Valider le code";
+
+  if (!isOtpValid || !verifiedUserRecord) {
+    errBox.textContent = "Code OTP incorrect ou expiré.";
+    errBox.classList.remove("hidden");
+    return;
+  }
+
+  appState.user = verifiedUserRecord;
+  appState.pendingUser = null;
+  appState.generatedOtpHash = "";
+
+  document.getElementById("loginEmail").value = verifiedUserRecord.email;
+  document.getElementById("loginPhone").value = verifiedUserRecord.phone;
+  document.getElementById("loginError").classList.add("hidden");
+  showScreen("screen-login");
+});
+
+function goToLoginDirectly() {
+  document.getElementById("loginEmail").value = "";
+  document.getElementById("loginPhone").value = "";
+  document.getElementById("loginError").classList.add("hidden");
+  showScreen("screen-login");
+}
+
+document.getElementById("captiveLoginForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const phoneInput = document.getElementById("loginPhone").value.trim();
+  const cleanPhoneInput = normalizePhone(phoneInput);
+  const errBox = document.getElementById("loginError");
+  const loginBtn = document.getElementById("loginSubmitBtn");
+  errBox.classList.add("hidden");
+
+  if (!email || cleanPhoneInput.length < 6) {
+    errBox.textContent = "Veuillez saisir une adresse e-mail et un numéro WhatsApp valides.";
+    errBox.classList.remove("hidden");
+    return;
+  }
+
+  loginBtn.disabled = true;
+  loginBtn.textContent = "Vérification en cours...";
+
+  let authenticatedUser = null;
+
+  if (supabaseClient) {
+    try {
+      const { data } = await supabaseClient
+        .from("utilisateurs_babibeat")
+        .select("*")
+        .eq("email", email)
+        .maybeSingle();
+
+      if (data && data.verifie) {
+        const dbCleanPhone = normalizePhone(data.telephone);
+        const phoneMatches =
+          dbCleanPhone === cleanPhoneInput ||
+          (dbCleanPhone.length >= 8 && cleanPhoneInput.length >= 8 && dbCleanPhone.slice(-8) === cleanPhoneInput.slice(-8));
+
+        if (!phoneMatches) {
+          loginBtn.disabled = false;
+          loginBtn.textContent = "Connexion";
+          errBox.textContent = "Le numéro WhatsApp ne correspond pas à ce compte.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        authenticatedUser = {
+          name: data.nom_artiste,
+          email: data.email,
+          phone: data.telephone,
+          country: data.pays,
+          genre: data.genre || "Rap Ivoire",
+          verified: true
+        };
+      }
+    } catch (err) {}
+  }
+
+  if (!authenticatedUser && appState.user && appState.user.verified && appState.user.email === email) {
+    const localCleanPhone = normalizePhone(appState.user.phone);
+    if (localCleanPhone === cleanPhoneInput || localCleanPhone.slice(-8) === cleanPhoneInput.slice(-8)) {
+      authenticatedUser = { ...appState.user };
+    }
+  }
+
+  loginBtn.disabled = false;
+  loginBtn.textContent = "Connexion";
+
+  if (!authenticatedUser) {
+    errBox.textContent = "Compte introuvable ou non vérifié. Veuillez d'abord vous inscrire et valider votre code OTP.";
+    errBox.classList.remove("hidden");
+    return;
+  }
+
+  appState.user = authenticatedUser;
+
+  if (supabaseClient) {
+    try {
+      const { data: payments } = await supabaseClient
+        .from("paiements_wave")
+        .select("*")
+        .eq("email_artiste", authenticatedUser.email)
+        .order("created_at", { ascending: false });
+
+      if (payments && payments.length > 0) {
+        appState.unlockedPasses = payments.map(p => ({
+          labelId: p.label_id,
+          tier: p.montant_fcfa >= 5000 ? "producer" : "manager",
+          waveTxId: p.wave_tx_id
+        }));
+        appState.tickets = payments.map(p => ({
+          ref: "#BBC-" + String(p.id).slice(0, 4).toUpperCase(),
+          labelName: p.label_nom,
+          roleLabel: p.formule,
+          amount: String(p.montant_fcfa),
+          waveTxId: p.wave_tx_id,
+          date: p.date_rdv
+        }));
+      } else {
+        appState.unlockedPasses = [];
+        appState.tickets = [];
+      }
+    } catch (err) {}
+  }
+
+  const overlay = document.getElementById("analysisOverlay");
+  document.getElementById("analysisCountryLabel").textContent = "Analyse : " + appState.user.country;
+  overlay.classList.remove("hidden");
+  setTimeout(() => {
+    overlay.classList.add("hidden");
+    renderDashboard();
+    showScreen("screen-dashboard");
+  }, 1100);
+});
+
+function logoutAccount() {
+  appState.user = null;
+  appState.pendingUser = null;
+  appState.generatedOtpHash = "";
+  appState.unlockedPasses = [];
+  appState.tickets = [];
+  try {
+    localStorage.removeItem("babibeat_v5_state");
+  } catch (e) {}
+  document.getElementById("loginEmail").value = "";
+  document.getElementById("loginPhone").value = "";
+  document.getElementById("regName").value = "";
+  document.getElementById("regPhone").value = "";
+  document.getElementById("regEmail").value = "";
+  showScreen("screen-login");
+}
+
+function isLabelUnlocked(labelId) {
+  return appState.unlockedPasses.find(p => p.labelId === labelId) || null;
+}
+
+function renderLabelCard(label) {
+  const unlockInfo = isLabelUnlocked(label.id);
+  const isMajor = label.tier === "major";
+  let phoneDisplay = "Numéro verrouillé";
+  let actionHtml = `
+<button type="button" onclick="openPaymentModal('${label.id}')" class="w-full py-3 rounded-xl ${isMajor ? "bg-emerald-500 hover:bg-emerald-400 text-zinc-950" : "bg-amber-500 hover:bg-amber-400 text-zinc-950"} font-extrabold text-xs transition flex items-center justify-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+Débloquer Numéro & RDV
+</button>
+`;
+  if (unlockInfo) {
+    const contactName = unlockInfo.tier === "producer" ? label.producerName : label.managerName;
+    const contactPhone = unlockInfo.tier === "producer" ? label.producerPhone : label.managerPhone;
+    const roleTag = unlockInfo.tier === "producer" ? "Producteur Financier" : "Manager Pro";
+    const cleanDigits = contactPhone.replace(/\D/g, "");
+    phoneDisplay = `${escapeHtml(contactPhone)} (${roleTag})`;
+    actionHtml = `
+<div class="space-y-2"><div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-300 font-bold">
+${escapeHtml(contactName)} • ${escapeHtml(contactPhone)}
+</div><a href="https://wa.me/${cleanDigits}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs text-center block transition">
+Contacter sur WhatsApp
+</a></div>
+`;
+  }
+  return `
+<article class="glass-panel rounded-3xl p-5 border border-zinc-800 card-hover flex flex-col justify-between gap-4"><div class="space-y-4"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-3"><div class="shrink-0">${label.svg}</div><div><h3 class="text-base font-extrabold text-white leading-tight">${escapeHtml(label.name)}</h3><p class="text-[11px] font-semibold text-zinc-400 mt-0.5">${escapeHtml(label.country)} • ${escapeHtml(label.city)}</p></div></div><span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold ${isMajor ? "bg-emerald-500/15 text-emerald-400" : "bg-amber-500/15 text-amber-400"}">
+${escapeHtml(label.roi)}
+</span></div><div class="grid grid-cols-2 gap-2.5"><div class="p-3 rounded-2xl bg-zinc-950 border border-zinc-800/90"><div class="text-[10px] font-bold uppercase text-zinc-500">Enveloppe</div><div class="text-xs font-extrabold text-white mt-0.5">${escapeHtml(label.budget)}</div></div><div class="p-3 rounded-2xl bg-zinc-950 border border-zinc-800/90"><div class="text-[10px] font-bold uppercase text-zinc-500">Performance</div><div class="text-xs font-extrabold text-amber-400 mt-0.5">${escapeHtml(label.streams)}</div></div></div><div class="space-y-1 text-xs text-zinc-400"><div><span class="text-zinc-500 font-semibold">Succès :</span> ${escapeHtml(label.hits)}</div><div><span class="text-zinc-500 font-semibold">Style :</span> ${escapeHtml(label.focus)}</div></div></div><div class="pt-3 border-t border-zinc-800/80 space-y-2.5"><div class="flex items-center justify-between text-[11px]"><span class="text-zinc-500 font-semibold">Téléphone :</span><span class="${unlockInfo ? "text-emerald-400 font-bold" : "text-zinc-400 font-mono"}">${phoneDisplay}</span></div>
+${actionHtml}
+</div></article>
+`;
+}
+
+function changeDashboardCountry(newCountry) {
+  if (appState.user) {
+    appState.user.country = newCountry;
+  }
+  renderDashboard();
+}
+
+function renderDashboard() {
+  const user = appState.user || { name: "Artiste", country: "Côte d'Ivoire", genre: "Rap Ivoire", email: "" };
+  document.getElementById("dashArtistName").textContent = user.name;
+  document.getElementById("dashProfileTag").textContent = user.genre;
+  document.getElementById("dashZoneSummary").textContent = user.country + (user.email ? " • " + user.email : "");
+  const chip = document.getElementById("userZoneChip");
+  chip.textContent = user.country;
+  chip.classList.remove("hidden");
+  document.getElementById("zoneTitleCountry").textContent = user.country;
+  const selectEl = document.getElementById("countryFilterSelect");
+  if (selectEl) selectEl.value = user.country;
+  let localMatches = LABELS_CATALOG.filter(l => l.country === user.country);
+  if (localMatches.length === 0) {
+    localMatches = LABELS_CATALOG.slice(0, 3);
+  }
+  const smallLabels = LABELS_CATALOG.filter(l => l.tier === "small");
+  const majorLabels = LABELS_CATALOG.filter(l => l.tier === "major");
+  document.getElementById("localZoneGrid").innerHTML = localMatches.map(renderLabelCard).join("");
+  document.getElementById("smallProducersGrid").innerHTML = smallLabels.map(renderLabelCard).join("");
+  document.getElementById("majorLabelsGrid").innerHTML = majorLabels.map(renderLabelCard).join("");
+  renderTickets();
+}
+
+function renderTickets() {
+  const box = document.getElementById("ticketsList");
+  if (!appState.tickets || appState.tickets.length === 0) {
+    box.innerHTML = `<div class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-500">Aucun rendez-vous débloqué.</div>`;
+    return;
+  }
+  box.innerHTML = appState.tickets.map(t => `
+<div class="p-4 rounded-2xl bg-zinc-950 border border-emerald-500/30 flex items-center justify-between gap-4"><div><div class="text-[11px] font-mono font-bold text-emerald-400">${escapeHtml(t.ref)} • Wave ${escapeHtml(t.waveTxId)}</div><div class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(t.labelName)}</div><div class="text-xs text-zinc-400 mt-0.5">${escapeHtml(t.roleLabel)} (${escapeHtml(t.amount)} FCFA) • Date : ${escapeHtml(t.date)}</div></div><span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-[10px] font-extrabold">ACTIF</span></div>
+`).join("");
+}
+
+function openPaymentModal(labelId) {
+  const label = LABELS_CATALOG.find(l => l.id === labelId);
+  if (!label) return;
+  appState.activeLabelId = labelId;
+  document.getElementById("payModalHeader").innerHTML = `
+<div class="flex items-center gap-3">
+${label.svg}
+<div><h3 class="text-lg font-extrabold text-white">${escapeHtml(label.name)}</h3><p class="text-xs text-zinc-400">${escapeHtml(label.country)} • ${escapeHtml(label.budget)}</p></div></div>
+`;
+  const dateInput = document.getElementById("rdvDateInput");
+  const today = new Date().toISOString().split("T")[0];
+  dateInput.min = today;
+  dateInput.value = today;
+  document.getElementById("waveTxId").value = "";
+  document.getElementById("verifyFeedback").classList.add("hidden");
+  const modal = document.getElementById("paymentModal");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function closePaymentModal() {
+  const modal = document.getElementById("paymentModal");
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+}
+
+function selectTier(tier) {
+  document.getElementById("verifyTierSelect").value = tier;
+}
+
+document.getElementById("waveVerifyForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const label = LABELS_CATALOG.find(l => l.id === appState.activeLabelId);
+  if (!label) return;
+  const tier = document.getElementById("verifyTierSelect").value;
+  const waveTxId = document.getElementById("waveTxId").value.trim().toUpperCase();
+  const dateRdv = document.getElementById("rdvDateInput").value;
+  const lienDemo = document.getElementById("rdvDemoInput").value.trim();
+  const fb = document.getElementById("verifyFeedback");
+  const btn = document.getElementById("verifySubmitBtn");
+  fb.classList.add("hidden");
+
+  if (waveTxId.length < 6) {
+    fb.textContent = "ID transaction Wave invalide.";
+    fb.className = "text-xs rounded-xl p-3 bg-rose-500/10 border border-rose-500/30 text-rose-400";
+    fb.classList.remove("hidden");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Vérification...";
+  const amount = tier === "producer" ? 5000 : 1800;
+  const roleLabel = tier === "producer" ? "Producteur Financier" : "Manager Pro";
+
+  if (supabaseClient && appState.user) {
+    try {
+      const { error } = await supabaseClient.from("paiements_wave").insert([{
+        email_artiste: appState.user.email,
+        nom_artiste: appState.user.name,
+        pays: appState.user.country,
+        label_id: label.id,
+        label_nom: label.name,
+        formule: roleLabel,
+        montant_fcfa: amount,
+        wave_tx_id: waveTxId,
+        date_rdv: dateRdv,
+        lien_demo: lienDemo
+      }]);
+      if (error && error.code === "23505") {
+        btn.disabled = false;
+        btn.textContent = "Vérifier & Débloquer";
+        fb.textContent = "Cet ID de transaction Wave a déjà été utilisé.";
+        fb.className = "text-xs rounded-xl p-3 bg-rose-500/10 border border-rose-500/30 text-rose-400";
+        fb.classList.remove("hidden");
+        return;
+      }
+    } catch (err) {}
+  }
+
+  appState.unlockedPasses = appState.unlockedPasses.filter(p => p.labelId !== label.id);
+  appState.unlockedPasses.push({ labelId: label.id, tier, waveTxId });
+  appState.tickets.unshift({
+    ref: "#BBC-" + Math.floor(1000 + Math.random() * 9000),
+    labelName: label.name,
+    roleLabel,
+    amount: String(amount),
+    waveTxId,
+    date: dateRdv
+  });
+
+  btn.disabled = false;
+  btn.textContent = "Vérifier & Débloquer";
+  closePaymentModal();
+  renderDashboard();
+});
+
+function openSqlModal() {
+  const m = document.getElementById("sqlModal");
+  m.classList.remove("hidden");
+  m.classList.add("flex");
+}
+
+function closeSqlModal() {
+  const m = document.getElementById("sqlModal");
+  m.classList.add("hidden");
+  m.classList.remove("flex");
+}
+
+function copySqlCode() {
+  const text = document.getElementById("supabaseSqlBlock").textContent;
+  navigator.clipboard.writeText(text);
+}
+</script></body></html>
